@@ -1,15 +1,18 @@
+'use client';
+
 import { role } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const menuItems = [
   {
-    title: "MENU",
+    title: "Menu",
     items: [
       {
         icon: "/home.png",
         label: "Home",
-        href: "/",
+        href: "/admin",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
@@ -29,12 +32,6 @@ const menuItems = [
         label: "Parents",
         href: "/list/parents",
         visible: ["admin", "teacher"],
-      },
-      {
-        icon: "/subject.png",
-        label: "Subjects",
-        href: "/list/subjects",
-        visible: ["admin"],
       },
       {
         icon: "/class.png",
@@ -58,12 +55,6 @@ const menuItems = [
         icon: "/assignment.png",
         label: "Assignments",
         href: "/list/assignments",
-        visible: ["admin", "teacher", "student", "parent"],
-      },
-      {
-        icon: "/result.png",
-        label: "Results",
-        href: "/list/results",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
@@ -118,22 +109,44 @@ const menuItems = [
 ];
 
 const Menu = () => {
+  const pathname = usePathname();
+
   return (
-    <div className="mt-4 text-sm">
+    <div className="text-sm">
       {menuItems.map((i) => (
         <div className="flex flex-col gap-2" key={i.title}>
-          <span className="hidden lg:block text-gray-400 font-light my-4">
+          <span className="hidden lg:block text-textColor font-bold my-4 text-[nunito]">
             {i.title}
           </span>
           {i.items.map((item) => {
             if (item.visible.includes(role)) {
+              const isActive = pathname === item.href;
+              
               return (
                 <Link
                   href={item.href}
                   key={item.label}
-                  className="flex items-center justify-center lg:justify-start gap-4 text-gray-500 py-2 md:px-2 rounded-md hover:bg-lamaSkyLight"
+                  className={`flex items-center justify-center lg:justify-start gap-4 text-gray-500 py-2 md:px-2 rounded-md hover:bg-white ${isActive? 'bg-white rounded-lg shadow-md' : ''} transition-all duration-200`}
                 >
-                  <Image src={item.icon} alt="" width={20} height={20} />
+                  <div 
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                      isActive 
+                        ? 'bg-teal-400' 
+                        : 'bg-gray-100'
+                    }`}
+                  >
+                    <Image 
+                      src={item.icon} 
+                      alt="" 
+                      width={20} 
+                      height={20}
+                      className={
+                        isActive 
+                          ? 'filter brightness-0 invert' 
+                          : 'filter-none'
+                      }
+                    />
+                  </div>
                   <span className="hidden lg:block">{item.label}</span>
                 </Link>
               );
